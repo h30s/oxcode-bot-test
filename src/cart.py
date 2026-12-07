@@ -8,8 +8,8 @@ def total(items):
     return sum(PRICES[name] * count for name, count in items.items())
 
 
-def discount(total, code):
-    # A 10% discount for members.
+def discount(total, code, member_since_years=0):
+    # A 10% discount for members, and 5% more for each year they have stayed.
     if code == "MEMBER":
-        return total * 0.9
+        return total * (0.9 - 0.05 * member_since_years)
     return total
